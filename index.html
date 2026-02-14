@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Loni 💘</title>
+  <style>
+    :root{
+      --bg1:#ff5ea8;
+      --bg2:#ff8ccf;
+      --card:#ffffffee;
+      --text:#1f1f1f;
+      --yes:#22c55e;
+      --no:#ef4444;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: radial-gradient(1200px 800px at 20% 20%, #fff0f7 0%, transparent 45%),
+                  radial-gradient(900px 700px at 80% 30%, #ffe4f1 0%, transparent 55%),
+                  linear-gradient(135deg,var(--bg1),var(--bg2));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      overflow:hidden;
+      color:var(--text);
+    }
+
+    /* Floating hearts background */
+    .hearts{
+      position:fixed; inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      filter: drop-shadow(0 10px 20px rgba(0,0,0,.12));
+    }
+    .heart{
+      position:absolute;
+      width:18px; height:18px;
+      transform: rotate(45deg);
+      background: rgba(255,255,255,.85);
+      border-radius:4px;
+      animation: floatUp linear infinite;
+      opacity:.9;
+    }
+    .heart:before,.heart:after{
+      content:"";
+      position:absolute;
+      width:18px; height:18px;
+      background: inherit;
+      border-radius:50%;
+    }
+    .heart:before{left:-9px; top:0}
+    .heart:after{top:-9px; left:0}
+
+    @keyframes floatUp{
+      from{ transform: translateY(20vh) rotate(45deg) scale(var(--s)); }
+      to{ transform: translateY(-120vh) rotate(45deg) scale(var(--s)); }
+    }
+
+    /* Card */
+    .card{
+      width:min(560px, 92vw);
+      background:var(--card);
+      border:1px solid rgba(255,255,255,.7);
+      border-radius:28px;
+      padding:28px 22px;
+      text-align:center;
+      box-shadow: 0 30px 80px rgba(0,0,0,.18);
+      position:relative;
+      backdrop-filter: blur(10px);
+    }
+    .badge{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:10px 14px;
+      border-radius:999px;
+      background: rgba(255,255,255,.7);
+      border: 1px solid rgba(0,0,0,.06);
+      font-weight:600;
+      letter-spacing:.2px;
+    }
+    h1{
+      margin:14px 0 8px;
+      font-size: clamp(28px, 4.2vw, 44px);
+      line-height:1.05;
+    }
+    .sub{
+      margin:0 auto 18px;
+      opacity:.85;
+      font-size: clamp(14px, 2.6vw, 16px);
+      max-width: 44ch;
+    }
+
+    .btnRow{
+      margin-top:18px;
+      display:flex;
+      gap:14px;
+      justify-content:center;
+      flex-wrap:wrap;
+    }
+    button{
+      border:none;
+      padding:14px 18px;
+      border-radius:16px;
+      font-size:18px;
+      font-weight:700;
+      cursor:pointer;
+      transition: transform .12s ease, filter .12s ease;
+      min-width:140px;
+    }
+    button:active{ transform: scale(.98); }
+    .yes{
+      background: linear-gradient(180deg, #34d399, var(--yes));
+      color:white;
+      box-shadow: 0 14px 26px rgba(34,197,94,.35);
+    }
+    .yes:hover{ filter: brightness(1.02); transform: translateY(-1px); }
+    .no{
+      background: linear-gradient(180deg, #fb7185, var(--no));
+      color:white;
+      box-shadow: 0 14px 26px rgba(239,68,68,.30);
+      position:relative;
+    }
+    .no:hover{ filter: brightness(1.02); }
+
+    /* Success overlay */
+    .overlay{
+      position:fixed; inset:0;
+      display:none;
+      align-items:center;
+      justify-content:center;
+      background: rgba(0,0,0,.35);
+      z-index:50;
+      padding:20px;
+    }
+    .overlay.show{display:flex;}
+    .modal{
+      width:min(520px, 92vw);
+      background:white;
+      border-radius:26px;
+      padding:22px;
+      text-align:center;
+      box-shadow: 0 30px 90px rgba(0,0,0,.35);
+    }
+    .modal h2{
+      margin:6px 0 6px;
+      font-size: clamp(22px, 4vw, 34px);
+    }
+    .modal p{ margin:0 0 14px; opacity:.85; }
+    .small{
+      font-size:12px;
+      opacity:.65;
+      margin-top:10px;
+    }
+
+    /* Confetti */
+    .confetti{
+      position:fixed; inset:0;
+      pointer-events:none;
+      overflow:hidden;
+      z-index:60;
+    }
+    .piece{
+      position:absolute;
+      width:10px; height:14px;
+      opacity:.9;
+      transform: rotate(var(--r));
+      animation: fall var(--t) linear forwards;
+      top:-20px;
+      left: var(--x);
+      border-radius:2px;
+    }
+    @keyframes fall{
+      to{
+        transform: translateY(110vh) rotate(calc(var(--r) + 260deg));
+        opacity:1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts" aria-hidden="true" id="hearts"></div>
+
+  <main class="card">
+    <div class="badge">💌 Valentine Request</div>
+    <h1 id="question">Loni will you be my valentines?</h1>
+    <p class="sub">I’m asking nicely… but I’ll accept an enthusiastic YES 😌💘</p>
+
+    <div class="btnRow">
+      <button class="yes" id="yesBtn">Yes 💖</button>
+      <button class="no" id="noBtn">No 😭</button>
+    </div>
+
+    <p class="small">Tip: If “No” is hard to click… that’s on purpose.</p>
+  </main>
+
+  <div class="overlay" id="overlay" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div style="font-size:44px; line-height:1;">🥹💘</div>
+      <h2>AYOOO LET’S GOOOO</h2>
+      <p>You’re my Valentine, Loni. 💞</p>
+      <button class="yes" id="closeBtn">Close</button>
+      <div class="small">Screenshot this and send it 😈</div>
+    </div>
+  </div>
+
+  <div class="confetti" id="confetti" aria-hidden="true"></div>
+
+  <script>
+    // Floating hearts generator
+    const heartsWrap = document.getElementById("hearts");
+    const HEART_COUNT = 28;
+
+    function rand(min, max){ return Math.random() * (max - min) + min; }
+
+    for(let i=0;i<HEART_COUNT;i++){
+      const h = document.createElement("div");
+      h.className = "heart";
+      const left = rand(0, 100);
+      const dur = rand(6, 14);
+      const delay = rand(0, 10);
+      const scale = rand(0.7, 1.8);
+      h.style.left = left + "vw";
+      h.style.animationDuration = dur + "s";
+      h.style.animationDelay = "-" + delay + "s";
+      h.style.setProperty("--s", scale);
+      h.style.opacity = rand(0.55, 0.95);
+      heartsWrap.appendChild(h);
+    }
+
+    // No button runs away
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const overlay = document.getElementById("overlay");
+    const closeBtn = document.getElementById("closeBtn");
+    const confettiWrap = document.getElementById("confetti");
+
+    function moveNoButton(){
+      // Move within viewport bounds
+      const pad = 18;
+      const btnRect = noBtn.getBoundingClientRect();
+      const maxX = window.innerWidth - btnRect.width - pad;
+      const maxY = window.innerHeight - btnRect.height - pad;
+
+      const x = Math.max(pad, Math.floor(rand(pad, maxX)));
+      const y = Math.max(pad, Math.floor(rand(pad, maxY)));
+
+      noBtn.style.position = "fixed";
+      noBtn.style.left = x + "px";
+      noBtn.style.top  = y + "px";
+      noBtn.style.zIndex = 10;
+    }
+
+    // Works on mouse + touch
+    noBtn.addEventListener("mouseenter", moveNoButton);
+    noBtn.addEventListener("touchstart", (e) => { e.preventDefault(); moveNoButton(); }, {passive:false});
+
+    // Confetti burst
+    function confettiBurst(){
+      confettiWrap.innerHTML = "";
+      const pieces = 140;
+      for(let i=0;i<pieces;i++){
+        const p = document.createElement("div");
+        p.className = "piece";
+        p.style.setProperty("--x", rand(0, 100) + "vw");
+        p.style.setProperty("--r", rand(0, 360) + "deg");
+        p.style.setProperty("--t", rand(2.2, 4.8) + "s");
+        // random bright-ish colors
+        p.style.background = `hsl(${Math.floor(rand(0, 360))}, 90%, 70%)`;
+        confettiWrap.appendChild(p);
+      }
+      // cleanup after animation
+      setTimeout(()=> confettiWrap.innerHTML = "", 5200);
+    }
+
+    yesBtn.addEventListener("click", () => {
+      overlay.classList.add("show");
+      confettiBurst();
+    });
+
+    closeBtn.addEventListener("click", () => {
+      overlay.classList.remove("show");
+    });
+
+    overlay.addEventListener("click", (e) => {
+      if(e.target === overlay) overlay.classList.remove("show");
+    });
+  </script>
+</body>
+</html>
